@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Home Rentals</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    color: white;
+}
+
+header {
+    background: black;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #00cc66;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, black, #174d30);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero span {
+    color: #00cc66;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #e60023;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #00cc66;
+}
+
+.section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    color: #00cc66;
+    margin-bottom: 25px;
+}
+
+#search {
+    width: 80%;
+    max-width: 450px;
+    padding: 13px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    border: 1px solid #00cc66;
+    outline: none;
+}
+
+.houses {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #222;
+    width: 290px;
+    padding: 15px;
+    border-radius: 10px;
+    border-bottom: 4px solid #00cc66;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h3 {
+    margin: 15px 0;
+}
+
+.card p {
+    margin: 8px;
+    color: #ccc;
+}
+
+.price {
+    color: #00cc66;
+    font-size: 21px;
+    margin: 15px;
+}
+
+.contact {
+    background: #1b1b1b;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #00cc66;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>Dream Home</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#houses">Houses</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <h1>Find Your <span>Dream Home</span></h1>
+
+    <p>Find the perfect rental house at an affordable price.</p>
+
+    <button class="btn" onclick="exploreHouses()">
+        Explore Houses
+    </button>
+</section>
+
+<!-- HOUSES -->
+<section class="section" id="houses">
+
+    <h2>Available Houses</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search by location or house..."
+        oninput="searchHouse()"
+    >
+
+    <div class="houses">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600" alt="Family house">
+
+            <h3>Beautiful Family House</h3>
+
+            <p>Location: Coimbatore</p>
+            <p>2 Bedrooms | 1 Bathroom</p>
+
+            <div class="price">₹10,000 / Month</div>
+
+            <button class="btn" onclick="contactOwner('Beautiful Family House')">
+                Contact Owner
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Modern house">
+
+            <h3>Modern Independent House</h3>
+
+            <p>Location: Coimbatore</p>
+            <p>3 Bedrooms | 2 Bathrooms</p>
+
+            <div class="price">₹15,000 / Month</div>
+
+            <button class="btn" onclick="contactOwner('Modern Independent House')">
+                Contact Owner
+            </button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Small house">
+
+            <h3>Luxury Small House</h3>
+
+            <p>Location: Coimbatore</p>
+            <p>1 Bedroom | 1 Bathroom</p>
+
+            <div class="price">₹7,000 / Month</div>
+
+            <button class="btn" onclick="contactOwner('Luxury Small House')">
+                Contact Owner
+            </button>
+        </div>
+
+    </div>
+
+    <p id="noResult" style="display:none; margin-top:20px;">
+        No houses found!
+    </p>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Looking for a rental house? Contact us today!</p>
+
+    <br>
+
+    <button class="btn" onclick="contactOwner('General Enquiry')">
+        WhatsApp Us
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Dream Home Rentals. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Welcome Message
+window.onload = function() {
+    console.log("Welcome to Dream Home Rentals!");
+};
+
+// Explore Houses
+function exploreHouses() {
+    document.getElementById("houses").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Search Houses
+function searchHouse() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let houses = document.querySelectorAll(".card");
+
+    let count = 0;
+
+    houses.forEach(function(house) {
+
+        let details = house.innerText.toLowerCase();
+
+        if (details.includes(search)) {
+            house.style.display = "block";
+            count++;
+        } else {
+            house.style.display = "none";
+        }
+
+    });
+
+    document.getElementById("noResult").style.display =
+        count === 0 ? "block" : "none";
+}
+
+// WhatsApp Contact
+function contactOwner(houseName) {
+
+    let phoneNumber = "91XXXXXXXXXX";
+
+    let message = "Hi, I am interested in " + houseName;
+
+    let url = "https://wa.me/" + phoneNumber +
+              "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
